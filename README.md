@@ -1,11 +1,11 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Vaibhav Sharma" src="assets/header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-dark.svg">
+  <img alt="wynautbhav@github: a green pixel ghost beside live GitHub stats" src="assets/card-light.svg" width="100%">
 </picture>
 
 ### I build full-stack web apps and the automation behind them.
 
-B.Tech CSE at JK Lakshmipat University, Jaipur. Won Pre Hack 2025 at JKLU.
+B.Tech CSE student in Jaipur. Won Pre Hack 2025 at JKLU.
 Most of my commits right now go into **Findtern**, an internship hiring platform for students, employers and colleges.
 
 <br>
@@ -30,9 +30,9 @@ Most of my commits right now go into **Findtern**, an internship hiring platform
 
 <br><br>
 
-#### A year of commits, eaten
+#### A year of commits, in 3D
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WynautBhav/WynautBhav/output/snake-dark.svg">
-  <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/WynautBhav/WynautBhav/output/snake-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-green.svg">
+  <img alt="My contribution graph as a 3D skyline" src="profile-3d-contrib/profile-green-animate.svg" width="100%">
 </picture>
