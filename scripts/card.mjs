@@ -1,4 +1,4 @@
-// Builds the terminal card (dark + light) and the ghost avatar.
+// Builds the terminal card (dark + light) and the Gengar avatar.
 // Stats come from the GitHub GraphQL API: GITHUB_TOKEN in Actions, `gh auth token` locally.
 // node scripts/card.mjs  ->  assets/card-dark.svg, assets/card-light.svg, assets/avatar.svg
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -36,62 +36,91 @@ function uptime(now = new Date()) {
   return [y && p(y, 'year'), m && p(m, 'month')].filter(Boolean).join(', ');
 }
 
-// ---------- the ghost (original pixel art, mirrored from its left half) ----------
-// K outline  G body  H shine  E eye  W eye glint  B cheek  M mouth
-const HALF = [
-  '.....KKK',
-  '...KKGGG',
-  '..KGGGGG',
-  '.KGHHGGG',
-  '.KGHGGGG',
-  'KGGGGGGG',
-  'KGGWWGGG',
-  'KGGWEGGG',
-  'KGGWEGGG',
-  'KGBBGGGG',
-  'KGGGGGGM',
-  'KGGGGGGG',
-  'KGGGGGGG',
-  'KGGGGGGG',
-  'KGGGGGGG',
-  'KGGGKGGG',
+// ---------- Gengar (original pixel art, 20x20) ----------
+// K outline  X body  L shine  E eye  O eye glint  W fang  B blush  M mouth
+const BASE = [
+  '....X..........X....',
+  '...XXX........XXX...',
+  '...XXXX......XXXX...',
+  '..XXXXX......XXXXX..',
+  '..XXXXXXXXXXXXXXXX..',
+  '.XXXXXXXXXXXXXXXXXX.',
+  '.XXXXXXXXXXXXXXXXXX.',
+  'XXXXXXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXXXXXX',
+  'XXXXXXXXXXXXXXXXXXXX',
+  '.XXXXXXXXXXXXXXXXXX.',
+  '.XXXXXXXXXXXXXXXXXX.',
+  '..XXXXXXXXXXXXXXXX..',
+  '..XXXXXXXXXXXXXXXX..',
+  '...XXXXXXXXXXXXXX...',
+  '...XXXXXX..XXXXXX...',
+  '...XXXXX....XXXXX...',
+  '....XXXX....XXXX....',
 ];
-// Two hem frames so the sheet ripples.
-const HEM = [['KGGK.KGG', '.KK...KK']];
-const mirror = (row) => row + [...row].reverse().join('');
-const BODY = HALF.map(mirror);
-// Both pupils glance the same way (a mirror would cross the eyes).
-for (const r of [6, 7, 8]) BODY[r] = BODY[r].slice(0, 11) + HALF[r].slice(3, 5) + BODY[r].slice(13);
-const HEMS = HEM.map((f) => f.map(mirror));
+
+const G = BASE.map((r) => [...r]);
+const put = (x, y, ch) => { if (G[y] && G[y][x] !== undefined) G[y][x] = ch; };
+const flip = (x) => 19 - x;
+
+// shine on the lit side
+for (const [x, y] of [[4, 4], [5, 4], [4, 5], [5, 5], [6, 5]]) put(x, y, 'L');
+// eyes, with the glint in the same corner on both sides
+for (const x of [4, 5]) for (const y of [7, 8]) { put(x, y, 'E'); put(flip(x), y, 'E'); }
+put(4, 7, 'O'); put(flip(4), 7, 'O');
+// grin
+for (let x = 6; x <= 13; x++) put(x, 10, 'M');
+for (let x = 5; x <= 14; x++) put(x, 11, 'M');
+for (let x = 6; x <= 13; x++) put(x, 12, 'M');
+for (const x of [7, 10, 13]) put(x, 10, 'W');
+for (const x of [8, 11]) put(x, 12, 'W');
+// cheeks
+for (const x of [1, 2]) { put(x, 9, 'B'); put(flip(x), 9, 'B'); }
+// outline: any filled cell that touches empty space
+for (let y = 0; y < G.length; y++) {
+  for (let x = 0; x < G[y].length; x++) {
+    if (G[y][x] === '.') continue;
+    const empty = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+      const nx = x + dx, ny = y + dy;
+      return !G[ny] || G[ny][nx] === undefined || G[ny][nx] === '.';
+    });
+    if (empty) G[y][x] = 'K';
+  }
+}
+const BODY = G.map((r) => r.join(''));
+
+// Gengar's palette — same art on both themes, it sits on the dark panel
+const SPRITE = {
+  K: '#3d1a66', X: '#8b4be0', L: '#c9a5ff', E: '#ff3b5c',
+  O: '#ffffff', W: '#ffffff', B: '#ff5c9e', M: '#180a24',
+};
 
 const PAL = {
   dark: {
     bg: '#0d1117', panel: '#010409', border: '#30363d', empty: '#161b22',
     ink: '#e6edf3', dim: '#7d8590', key: '#39d353', accent: '#56d364',
-    K: '#0e4429', G: '#39d353', H: '#b4f5bf', E: '#0d1117', W: '#ffffff', B: '#ff7b9c', M: '#0d1117',
-    blocks: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353', '#ff7b9c'],
+    blocks: ['#161b22', '#3d1a66', '#6a2fb5', '#8b4be0', '#c9a5ff', '#ff7b9c'],
   },
   light: {
     bg: '#ffffff', panel: '#0d1117', border: '#d0d7de', empty: '#ebedf0',
     ink: '#1f2328', dim: '#59636e', key: '#1a7f37', accent: '#1a7f37',
-    K: '#0e4429', G: '#2da44e', H: '#9be9a8', E: '#0d1117', W: '#ffffff', B: '#e85d84', M: '#0d1117',
-    blocks: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39', '#e85d84'],
+    blocks: ['#ebedf0', '#d9c2ff', '#c9a5ff', '#8b4be0', '#6a2fb5', '#e85d84'],
   },
 };
 
-// Draws the ghost as contribution cells. Returns SVG markup.
-function ghost(p, { x, y, pitch, cell, animate }) {
+// Draws Gengar as contribution cells. Returns SVG markup.
+function gengar(p, { x, y, pitch, cell, animate }) {
   const r = Math.max(1.5, cell / 6);
   const sq = (c, row, fill, cls = '') =>
     `<rect${cls ? ` class="${cls}"` : ''} x="${x + c * pitch}" y="${y + row * pitch}" width="${cell}" height="${cell}" rx="${r}" fill="${fill}"/>`;
-  const draw = (rows, offset, cls) => rows.flatMap((line, i) =>
-    [...line].map((ch, c) => (ch === '.' ? '' : sq(c, i + offset, p[ch], ch === 'E' || ch === 'W' ? 'eye' : cls)))).join('');
-  const body = draw(BODY, 0, '');
-  if (!animate) return `<g>${body}${draw(HEMS[0], BODY.length, '')}</g>`;
-  const cx = x + 8 * pitch, cy = y + 7 * pitch;
-  return `<g class="bob"><g class="blink" style="transform-origin:${cx}px ${cy}px">${body}</g>` +
-    `${draw(HEMS[0], BODY.length, '')}</g>` +
-    `<ellipse class="shadow" cx="${cx}" cy="${y + 19.4 * pitch}" rx="${5 * pitch}" ry="${pitch * 0.55}" fill="${p.K}" opacity=".55"/>`;
+  const body = BODY.flatMap((line, row) =>
+    [...line].map((ch, c) => (ch === '.' ? '' : sq(c, row, SPRITE[ch], ch === 'E' || ch === 'O' ? 'eye' : '')))).join('');
+  if (!animate) return `<g>${body}</g>`;
+  const cx = x + (BODY[0].length / 2) * pitch, cy = y + 8 * pitch;
+  return `<g class="bob"><g class="blink" style="transform-origin:${cx}px ${cy}px">${body}</g></g>` +
+    `<ellipse class="shadow" cx="${cx}" cy="${y + 19.6 * pitch}" rx="${6 * pitch}" ry="${pitch * 0.5}" fill="${SPRITE.K}" opacity=".55"/>`;
 }
 
 // ---------- the terminal card ----------
@@ -140,7 +169,7 @@ function card(theme, s) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
 <title id="t">wynautbhav@github</title>
-<desc id="d">Terminal card: a green pixel ghost beside WynautBhav's stats: ${s.contribs} contributions in the last year, ${s.repos} public repos.</desc>
+<desc id="d">Terminal card: a purple pixel Gengar beside WynautBhav's stats: ${s.contribs} contributions in the last year, ${s.repos} public repos.</desc>
 <style>
 text{font:15px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;white-space:pre}
 .h{font-weight:700;font-size:17px}
@@ -161,13 +190,13 @@ text{font:15px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation 
 ${lights}
 <text x="${W / 2}" y="29" text-anchor="middle" fill="${p.dim}" style="font-size:13px">wynautbhav — fish — ~</text>
 <rect x="28" y="72" width="328" height="340" rx="10" fill="${p.panel}"/>
-${ghost(p, { x: 64, y: 92, pitch: 16, cell: 13, animate: true })}
+${gengar(p, { x: 42, y: 90, pitch: 15, cell: 12.5, animate: true })}
 ${text.join('\n')}
 <rect class="cur" x="${X + 6 * 34}" y="${cursorY - 16}" width="10" height="18" fill="${p.key}"/>
 </svg>`;
 }
 
-// ---------- the avatar: the ghost on a contribution grid ----------
+// ---------- the avatar: Gengar on a contribution grid ----------
 function avatar() {
   const p = PAL.dark, N = 24, pitch = 20, cell = 16, pad = 2;
   const size = N * pitch + pad * 2;
@@ -176,7 +205,7 @@ function avatar() {
     bg.push(`<rect x="${pad + c * pitch}" y="${pad + r * pitch}" width="${cell}" height="${cell}" rx="3" fill="${p.empty}"/>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
 <rect width="${size}" height="${size}" fill="${p.bg}"/>${bg.join('')}
-${ghost(p, { x: pad + 4 * pitch, y: pad + 3 * pitch, pitch, cell, animate: false })}
+${gengar(p, { x: pad + 2 * pitch, y: pad + 2 * pitch, pitch, cell, animate: false })}
 </svg>`;
 }
 

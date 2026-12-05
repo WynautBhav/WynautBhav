@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-dark.svg">
-  <img alt="wynautbhav@github: a green pixel ghost beside live GitHub stats" src="assets/card-light.svg" width="100%">
+  <img alt="wynautbhav@github: a purple pixel Gengar beside live GitHub stats" src="assets/card-light.svg" width="100%">
 </picture>
 
 ### I build full-stack web apps and the automation behind them.
