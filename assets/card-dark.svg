@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="t d">
 <title id="t">wynautbhav@github</title>
-<desc id="d">Terminal card: a purple pixel Gengar beside WynautBhav's stats: 2181 contributions in the last year, 13 public repos.</desc>
+<desc id="d">Terminal card: a purple pixel Gengar beside WynautBhav's stats: 294 contributions in the last year, 12 public repos.</desc>
 <style>
 text{font:15px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;white-space:pre}
 .h{font-weight:700;font-size:17px}
@@ -31,9 +31,9 @@ text{font:15px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation 
 <g class="ln" style="animation-delay:1.01s"><text x="392" y="236"><tspan fill="#39d353">Uptime</tspan><tspan fill="#7d8590"> ..... </tspan><tspan fill="#e6edf3">1 year, 10 months on GitHub</tspan></text></g>
 <g class="ln" style="animation-delay:1.12s"><text x="392" y="260"><tspan fill="#39d353">Now</tspan><tspan fill="#7d8590"> ........ </tspan><tspan fill="#e6edf3">shipping Findtern</tspan></text></g>
 <g class="ln" style="animation-delay:1.23s"><text x="392" y="284"><tspan fill="#39d353">Code</tspan><tspan fill="#7d8590"> ....... </tspan><tspan fill="#e6edf3">TypeScript · JavaScript · Python · Dart</tspan></text></g>
-<g class="ln" style="animation-delay:1.34s"><text x="392" y="322.4"><tspan fill="#39d353">Commits</tspan><tspan fill="#7d8590"> .... </tspan><tspan fill="#e6edf3">2,169 this year</tspan></text></g>
-<g class="ln" style="animation-delay:1.45s"><text x="392" y="346.4"><tspan fill="#39d353">Contribs</tspan><tspan fill="#7d8590"> ... </tspan><tspan fill="#e6edf3">2,181 in the last year</tspan></text></g>
-<g class="ln" style="animation-delay:1.56s"><text x="392" y="370.4"><tspan fill="#39d353">Repos</tspan><tspan fill="#7d8590"> ...... </tspan><tspan fill="#e6edf3">13 public · 3 followers</tspan></text></g>
+<g class="ln" style="animation-delay:1.34s"><text x="392" y="322.4"><tspan fill="#39d353">Commits</tspan><tspan fill="#7d8590"> .... </tspan><tspan fill="#e6edf3">283 this year</tspan></text></g>
+<g class="ln" style="animation-delay:1.45s"><text x="392" y="346.4"><tspan fill="#39d353">Contribs</tspan><tspan fill="#7d8590"> ... </tspan><tspan fill="#e6edf3">294 in the last year</tspan></text></g>
+<g class="ln" style="animation-delay:1.56s"><text x="392" y="370.4"><tspan fill="#39d353">Repos</tspan><tspan fill="#7d8590"> ...... </tspan><tspan fill="#e6edf3">12 public · 3 followers</tspan></text></g>
 <g class="ln" style="animation-delay:1.67s"><rect x="392" y="386.4" width="28" height="18" rx="3" fill="#161b22"/><rect x="426" y="386.4" width="28" height="18" rx="3" fill="#3d1a66"/><rect x="460" y="386.4" width="28" height="18" rx="3" fill="#6a2fb5"/><rect x="494" y="386.4" width="28" height="18" rx="3" fill="#8b4be0"/><rect x="528" y="386.4" width="28" height="18" rx="3" fill="#c9a5ff"/><rect x="562" y="386.4" width="28" height="18" rx="3" fill="#ff7b9c"/></g>
 <rect class="cur" x="596" y="388.4" width="10" height="18" fill="#39d353"/>
 </svg>
